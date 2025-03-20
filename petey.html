@@ -8,6 +8,41 @@
   <button id="themeToggle" class="theme-toggle">Toggle Theme</button>
   <script data-goatcounter="https://maxcarriker.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
+  <style>
+    .petey-gallery {
+      position: relative;
+      max-width: 100%;
+      text-align: center;
+    }
+    .petey-img {
+      max-width: 100%;
+      border-radius: 12px;
+      display: none;
+    }
+    .petey-img.active {
+      display: block;
+    }
+    .petey-caption {
+      margin-top: 0.5em;
+      font-weight: bold;
+    }
+    .petey-controls {
+      margin-top: 1em;
+    }
+    .petey-controls button {
+      margin: 0 0.5em;
+      padding: 0.5em 1em;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: var(--link-color);
+      color: white;
+    }
+    .petey-controls button:hover {
+      background-color: var(--link-hover-color);
+    }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -16,12 +51,19 @@
     </nav>
 
     <header>
-      <h1>Petey Pic of the Week</h1>
-      <p class="subtitle">My mom's dog Petey. Updated weekly.</p>
+      <h1>Petey of the Week</h1>
+      <p class="subtitle">My mom's dog Petey. Updated weekly. Click through past weeks below.</p>
     </header>
 
     <section class="card">
-      <img src="assets/images/petey.jpeg" alt="Petey the dog" style="max-width: 100%; border-radius: 12px;" />
+      <div class="petey-gallery">
+        <img id="peteyImage" src="" alt="Petey" class="petey-img active">
+        <p class="petey-caption" id="peteyCaption"></p>
+        <div class="petey-controls">
+          <button onclick="prevPetey()">Previous</button>
+          <button onclick="nextPetey()">Next</button>
+        </div>
+      </div>
     </section>
 
     <div class="social">
@@ -45,6 +87,41 @@
     if (savedTheme === "dark") {
       document.body.classList.add("dark");
     }
+
+    const peteyImage = document.getElementById("peteyImage");
+    const peteyCaption = document.getElementById("peteyCaption");
+    let peteyImages = [];
+    let currentIndex = 0;
+
+    function showImage(index) {
+      peteyImage.src = peteyImages[index].src;
+
+      const offset = index - (peteyImages.length - 1);
+      let label = "";
+      if (offset === 0) label = "This week";
+      else if (offset === -1) label = "Last week";
+      else label = `${Math.abs(offset)} weeks ago`;
+
+      peteyCaption.textContent = label;
+    }
+
+    function prevPetey() {
+      currentIndex = (currentIndex + 1) % peteyImages.length;
+      showImage(currentIndex);
+    }
+
+    function nextPetey() {
+      currentIndex = (currentIndex - 1 + peteyImages.length) % peteyImages.length;
+      showImage(currentIndex);
+    }
+
+    fetch('assets/data/petey-data.json')
+      .then(response => response.json())
+      .then(data => {
+        peteyImages = data;
+        currentIndex = peteyImages.length - 1;
+        showImage(currentIndex);
+      });
   </script>
 </body>
 </html>
