@@ -42,6 +42,8 @@
         <textarea name="message" rows="5" required class="form-input"></textarea>
       </label>
 
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+
       <button type="submit" class="form-button">
         <span id="buttonText">Send Message</span>
       </button>      
@@ -84,7 +86,7 @@
         });
 
         if (res.ok) {
-          responseEl.textContent = "✅ Thanks! Your message was sent. If you put your email you'll get a confirmation.";
+          responseEl.textContent = "✅ Thanks! Your message was sent.";
           responseEl.style.color = "green";
           form.reset();
         } else {
