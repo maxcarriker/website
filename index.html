@@ -11,14 +11,26 @@ footer: "<p>Thanks for visiting!</p>\n      <a href=\"https://github.com/maxcarr
       <p>Welcome to my corner of the internet. So far just recipes, Petey the dog, and a couple of pages that were fun to make.</p>
     </header>
 
-    <main>
-      <ul class="nav-list">
-          <li><a href="about-me.html">About Me</a></li>
-          <li><a href="recipes/index.html">Recipes</a></li>
-          <li><a href="petey.html">Petey Pics</a></li>
-          <li><a href="bookreviews.html">Book Reviews</a></li>
-          <li><a href="weather.html">Is it raining on Max?</a></li>
-          <li><a href="calming-page.html">Relaxing blue blob</a></li>
-          <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </main>
+    <link rel="stylesheet" href="/assets/styles/controller.css">
+<main class="controller">
+  <div class="deck">
+    <div class="side" aria-hidden="true">
+      <div class="joystick"><span></span></div>
+      <div class="screen" id="screen">MAX 25</div>
+    </div>
+    <nav class="pads" aria-label="Site pages">
+          <a class="pad" href="about-me.html"><small>PAD 1</small>About Me</a>
+          <a class="pad" href="recipes/index.html"><small>PAD 2</small>Recipes</a>
+          <a class="pad" href="petey.html"><small>PAD 3</small>Petey Pics</a>
+          <a class="pad" href="bookreviews.html"><small>PAD 4</small>Book Reviews</a>
+          <a class="pad" href="weather.html"><small>PAD 5</small>Is it raining on Max?</a>
+          <a class="pad" href="calming-page.html"><small>PAD 6</small>Relaxing blue blob</a>
+          <a class="pad" href="contact.html"><small>PAD 7</small>Contact</a>
+          <a class="pad" id="surprise" href="recipes/index.html"><small>PAD 8</small>Surprise me</a>
+    </nav>
+    <div class="knobs" aria-hidden="true"><span class="knob" style="--turn:-110deg"></span><span class="knob" style="--turn:-40deg"></span><span class="knob" style="--turn:20deg"></span><span class="knob" style="--turn:90deg"></span><span class="knob" style="--turn:60deg"></span><span class="knob" style="--turn:-75deg"></span><span class="knob" style="--turn:0deg"></span><span class="knob" style="--turn:125deg"></span></div>
+  </div>
+  <div class="keybed" id="keybed" aria-label="Playable keyboard"></div>
+  <p class="hint">Tap the keys, or play with A–K on your computer.</p>
+</main>
+<script src="/assets/js/controller.js"></script>
