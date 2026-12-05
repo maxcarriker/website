@@ -29,4 +29,4 @@
 
 /* Only on touchscreens (phones and tablets) */
 .touch-only { display: none; }
-@media (hover: none) and (pointer: coarse) { .touch-only { display: block; } }
+@media (hover: none) and (pointer: coarse) { .touch-only { display: block; } .mouse-only { display: none; } }
