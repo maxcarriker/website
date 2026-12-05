@@ -6,9 +6,17 @@
   const keys = [];
   let audio, whites = 0;
 
+  // Sound is only allowed after a tap or key press
+  function wake() {
+    audio ||= new AudioContext();
+    if (audio.state !== 'running') audio.resume();
+  }
+  // Touchscreens only count a tap once the finger lifts, so unlock sound then too
+  bed.addEventListener('pointerup', wake);
+  bed.addEventListener('touchend', wake);
+
   function play(i) {
-    audio ||= new AudioContext(); // sound is only allowed after a tap or key press
-    audio.resume();
+    wake();
     const now = audio.currentTime;
     const osc = audio.createOscillator();
     const gain = audio.createGain();
