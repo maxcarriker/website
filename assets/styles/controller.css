@@ -26,3 +26,7 @@
   .pads { grid-template-columns: 1fr 1fr; }
   .pad { min-height: 68px; }
 }
+
+/* Only on touchscreens (phones and tablets) */
+.touch-only { display: none; }
+@media (hover: none) and (pointer: coarse) { .touch-only { display: block; } }
