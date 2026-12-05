@@ -303,3 +303,30 @@ footer {
     transform: translateY(-50%) rotate(360deg);
   }
 }
+
+/* Recipe checklists and timers */
+.check-item { list-style: none; margin: 0.5em 0 0.5em -1.2em; }
+.check { display: flex; gap: 0.6em; align-items: flex-start; cursor: pointer; }
+.check input { width: 1.15em; height: 1.15em; margin: 0.1em 0 0; flex: none; accent-color: var(--link-color); }
+.check input:checked + span { text-decoration: line-through; opacity: 0.5; }
+.recipe-button,
+.timer button {
+  font: inherit; font-size: 0.85rem; cursor: pointer; padding: 0.3em 0.7em;
+  border: 1px solid var(--link-color); border-radius: 6px; background: transparent; color: var(--link-color);
+}
+li .recipe-button { margin: 0.4em 0.4em 0 1.9em; }
+.timer-tray {
+  position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 100;
+  width: min(480px, calc(100% - 20px)); max-height: 40vh; overflow-y: auto;
+}
+.timer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em; margin-top: 6px; padding: 0.6em 0.8em;
+  background: var(--card-bg); border: 2px solid var(--link-color); border-radius: 10px;
+}
+.timer-name { flex: 1; }
+.timer strong { font-variant-numeric: tabular-nums; font-size: 1.2rem; }
+.timer.done { background: var(--link-color); color: var(--card-bg); }
+.timer.done button { color: var(--card-bg); border-color: var(--card-bg); }
+body:has(.timer) { padding-bottom: 40vh; }
+.awake-button { margin-top: 1em; padding: 0.6em 1em; }
+.awake-button[aria-pressed="true"] { background: var(--link-color); color: var(--card-bg); }

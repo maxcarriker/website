@@ -1,17 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book Reviews</title>
-  <link rel="stylesheet" href="assets/styles/style.css" />
-  <button id="themeToggle" class="theme-toggle">Toggle Theme</button>
-  <script data-goatcounter="https://maxcarriker.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <style>
+---
+layout: base.njk
+title: "Book Reviews"
+---
+<style>
     .review-container {
       display: flex;
       gap: 1rem;
@@ -37,13 +28,6 @@
       margin: 0;
     }
   </style>
-</head>
-<body>
-  <div class="container">
-    <nav>
-      <a href="index.html" class="home-link">Home</a>
-    </nav>
-
     <header>
       <h1>Book Reviews</h1>
     </header>
@@ -51,13 +35,7 @@
     <section>
       <div id="reviews">Performing backend gymnastics...</div>
     </section>
-
-    <footer>
-      <p>Made with ❤️ by Max Carriker</p>
-    </footer>
-  </div>
-
-  <script>
+<script>
     const API_URL = "https://secure-location-site.vercel.app/api/get-bookreviews";
 
     async function fetchReviews() {
@@ -105,6 +83,3 @@
 
     loadReviews();
   </script>
-  <script src="/assets/js/theme.js"></script>
-</body>
-</html>

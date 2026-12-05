@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/styles/style.css">
+  <link rel="stylesheet" href="/assets/styles/themes/studio.css">
+  <script data-goatcounter="https://maxcarriker.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <button id="themeToggle" class="theme-toggle">Toggle Theme</button>
+  <div class="container">
+    {% if not isHome %}<nav><a href="/index.html" class="home-link">Home</a></nav>{% endif %}
+
+    {{ content | safe }}
+
+    <footer>
+      {% if footer %}{{ footer | safe }}{% else %}<p>Made with ❤️ by Max Carriker</p>{% endif %}
+    </footer>
+  </div>
+  <script src="/assets/js/theme.js"></script>
+  {% if recipe %}<script src="/assets/js/recipe.js"></script>{% endif %}
+</body>
+</html>

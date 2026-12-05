@@ -1,17 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How far has Max walked?</title>
-  <link rel="stylesheet" href="assets/styles/style.css" />
-  <button id="themeToggle" class="theme-toggle">Toggle Theme</button>
-  <script data-goatcounter="https://maxcarriker.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <style>
+---
+layout: base.njk
+title: "How far has Max walked?"
+---
+<style>
     .status-box {
       background: var(--card-bg);
       padding: 2em;
@@ -40,13 +31,6 @@
     }
 
   </style>
-</head>
-<body>
-  <div class="container">
-    <nav>
-      <a href="/index.html" class="home-link">Home</a>
-    </nav>
-
     <header>
       <h1>How far has Max walked this year?</h1>
       <p class="subtitle">technically walking + running distance from apple health but let's be real...</p>
@@ -57,14 +41,7 @@
         <div class="subtext" id="maxLengthText">Calculating...</div>
         <div class="subtext" id="aroundearthText">Calculating...</div>
     </section>
-      
-
-    <footer>
-      <p>Made with ❤️ by Max Carriker</p>
-    </footer>
-  </div>
-  <script src="/assets/js/theme.js"></script>
-  <script>
+<script>
     async function fetchDistance() {
         try {
             const res = await fetch("https://secure-location-site.vercel.app/api/get-distance-summary");
@@ -116,5 +93,3 @@
 
     fetchDistance();
   </script>
-</body>
-</html>

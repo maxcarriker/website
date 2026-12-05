@@ -1,23 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Max Carriker’s personal website — recipes, goofy pages, and more.">
-  <meta name="robots" content="index, follow">
-
-  <title>Max Carriker | Personal Website</title>
-  <link rel="stylesheet" href="assets/styles/style.css" />
-  <button id="themeToggle" class="theme-toggle">Toggle Theme</button>
-  <script data-goatcounter="https://maxcarriker.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-</head>
-<body>
-  <div class="container">
+---
+layout: base.njk
+title: "Max Carriker | Personal Website"
+description: "Max Carriker\u2019s personal website \u2014 recipes, goofy pages, and more."
+isHome: true
+footer: "<p>Thanks for visiting!</p>\n      <a href=\"https://github.com/maxcarriker/website\" target=\"_blank\" style=\"color: var(--link-color); font-weight: 600;\">Source code</a> available on GitHub."
+---
+  
     <header>
       <h1>Max Carriker's website</h1>
       <p>Welcome to my corner of the internet. So far just recipes, Petey the dog, and a couple of pages that were fun to make.</p>
@@ -33,14 +21,4 @@
           <li><a href="calming-page.html">Relaxing blue blob</a></li>
           <li><a href="contact.html">Contact</a></li>
       </ul>
-    </main>   
-
-    <footer>
-      <p>Thanks for visiting!</p>
-      <a href="https://github.com/maxcarriker/website" target="_blank" style="color: var(--link-color); font-weight: 600;">Source code</a> available on GitHub.
-    </footer>
-  </div>
-  <script src="/assets/js/theme.js"></script>
-  
-</body>
-</html>
+    </main>

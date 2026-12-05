@@ -1,0 +1,12 @@
+/* Blueprint: drafting grid, monospace headings, outlined parts */
+:root { --bg-color:#eef4fb; --text-color:#10335c; --card-bg:#fbfdff; --link-color:#0b5cad; --link-hover-color:#083f78; --secondary-text-color:#47688f; --footer-text-color:#6f8aab; --line:#7ea6d3; --grid:rgba(11,92,173,.12); }
+body.dark { --bg-color:#0d2b4e; --text-color:#e8f3ff; --card-bg:#12365f; --link-color:#8fdcff; --link-hover-color:#c4edff; --secondary-text-color:#a9c6e4; --footer-text-color:#86a6c8; --line:#6f9ac8; --grid:rgba(180,220,255,.1); }
+body { background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:24px 24px; }
+h1,h2,h3,.theme-toggle,.nav-list { font-family:ui-monospace,Menlo,monospace; }
+.container,.card,.profile-card,.message-form,.status-box { border:1.5px solid var(--line); border-radius:2px; box-shadow:none; }
+.container { outline:1px solid var(--line); outline-offset:6px; padding-bottom:10px; padding-top:10px; }
+.nav-list { counter-reset:part; }
+.nav-list li { counter-increment:part; border-bottom:1px dashed var(--line); padding:6px 0; }
+.nav-list li::before { content:"0" counter(part) "  — "; white-space:pre; color:var(--secondary-text-color); }
+.theme-toggle,.form-button,.form-input { border-radius:2px; }
+body.dark .theme-toggle, body.dark .form-button { color:#0d2b4e; }

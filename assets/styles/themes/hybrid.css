@@ -1,0 +1,13 @@
+/* Hybrid: vintage synth panel, cream, orange and navy */
+:root { --bg-color:#d9cfbb; --text-color:#1d2a44; --card-bg:#f4eedf; --link-color:#b3470f; --link-hover-color:#873409; --secondary-text-color:#5b6278; --footer-text-color:#7d7a6d; --pad:#fffaf0; --edge:#1d2a44; }
+body.dark { --bg-color:#141a29; --text-color:#f1e9d6; --card-bg:#1f2739; --link-color:#ff9a56; --link-hover-color:#ffb785; --secondary-text-color:#b9b4a4; --footer-text-color:#8b8878; --pad:#2a3349; --edge:#d9cfbb; }
+body { font-family:Futura,"Avenir Next",system-ui,sans-serif; }
+.container { border:2px solid var(--edge); border-radius:6px; padding-bottom:10px; padding-top:10px; }
+header { border-bottom:6px double var(--link-color); margin-bottom:1em; }
+.nav-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; counter-reset:ch; }
+.nav-list li { margin:0; counter-increment:ch; }
+.nav-list a { display:block; min-height:56px; padding:10px 12px; background:var(--pad); border:2px solid var(--edge); border-radius:4px; color:var(--text-color); }
+.nav-list a::before { content:"CH " counter(ch); display:block; font:11px ui-monospace,Menlo,monospace; color:var(--link-color); }
+.nav-list a:hover { border-color:var(--link-color); text-decoration:none; }
+.card { border:1px solid var(--edge); border-radius:6px; }
+body.dark .theme-toggle, body.dark .form-button { color:#141a29; }
