@@ -76,6 +76,10 @@ title: "Petey | Max's Website"
       document.getElementById('peteyCaption').textContent = formatDate(photo.date);
       document.querySelector('button[onclick="prevPetey()"]').disabled = currentIndex === 0;
       document.querySelector('button[onclick="nextPetey()"]').disabled = currentIndex === peteyPhotos.length - 1;
+      // Quietly fetch the neighbors so Next/Previous feel instant
+      [currentIndex - 1, currentIndex + 1].forEach(i => {
+        if (peteyPhotos[i]) new Image().src = peteyPhotos[i].src;
+      });
     }
 
     function prevPetey() {
