@@ -1,0 +1,119 @@
+---
+layout: base.njk
+title: "Girlfriend Appreciation | Max's Website"
+---
+<style>
+  /* Pink just for this page, to match the collage */
+  :root { --bg-color:#f6d9e4; --card-bg:#fff4f8; --link-color:#c2416f; --link-hover-color:#9c2d55; --accent:#c2416f; }
+  body.dark { --bg-color:#2a1a21; --card-bg:#3a2430; --link-color:#ff8fb8; --link-hover-color:#ffb3cf; --accent:#ff8fb8; }
+  body {
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 18px, transparent 18px 36px);
+  }
+  body.dark { background-image: none; }
+  .gf-title { text-align: center; }
+  .gf-title h1 { color: var(--link-color); margin-bottom: 0.1em; }
+  .gf-title p { color: var(--secondary-text-color); margin-top: 0; }
+  .gf-counter { font-size: 1.2rem; color: var(--text-color) !important; margin: 0.3em 0 0; }
+  .gf-counter strong { font-size: 2rem; color: var(--link-color); font-variant-numeric: tabular-nums; }
+  .gf-since { font-size: 0.9rem; }
+  .gf-title .gf-note { max-width: 32em; margin: 1.2em auto 1.5em; font-size: 1.1rem; font-style: italic; color: var(--text-color); line-height: 1.5; }
+  .gf-collage {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(194, 65, 111, 0.25);
+  }
+  .gf-map { position: relative; aspect-ratio: 1000 / 383; }
+  .gf-land {
+    position: absolute; inset: 0; border-radius: 12px;
+    background: color-mix(in srgb, var(--link-color) 35%, var(--bg-color));
+    -webkit-mask: url(assets/images/world-land.svg) center / 100% 100% no-repeat;
+            mask: url(assets/images/world-land.svg) center / 100% 100% no-repeat;
+  }
+  .gf-sea { position: absolute; inset: 0; border-radius: 12px; background: var(--bg-color); }
+  .gf-spot { position: absolute; width: 0; height: 0; } /* sits exactly on the coordinates */
+  .gf-pin {
+    position: absolute; left: -8px; top: -8px; /* centers the 16px dot on the spot */
+    display: flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--link-color); white-space: nowrap;
+  }
+  .gf-pin::before {
+    content: ''; width: 12px; height: 12px; border-radius: 50%; flex: none;
+    background: var(--link-color); border: 2px solid var(--card-bg);
+  }
+  .gf-pin.left { flex-direction: row-reverse; left: auto; right: -8px; }
+  .gf-pop {
+    display: none; position: absolute; bottom: 14px; left: 0; transform: translateX(-50%); z-index: 5;
+    padding: 6px; gap: 6px; background: var(--card-bg); border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  }
+  .gf-spot:hover .gf-pop, .gf-spot.open .gf-pop { display: flex; }
+  .gf-pop figure { margin: 0; text-align: center; font-size: 0.75rem; color: var(--secondary-text-color); }
+  .gf-pop img { display: block; width: 110px; height: 147px; object-fit: cover; border-radius: 6px; margin-bottom: 3px; }
+  .gf-places { text-align: center; font-size: 0.9rem; color: var(--secondary-text-color); margin-bottom: 0; }
+  .gf-hint { margin-top: 0.2em; font-size: 0.8rem; }
+</style>
+
+<header class="gf-title">
+  <h1>Girlfriend Appreciation</h1>
+  <p class="gf-counter" id="gfCounter">Together since</p>
+  <p class="gf-since">since November 9, 2025</p>
+  <p class="gf-note">I wouldn't be complete without her, and neither would this website. I love you, Elise.</p>
+</header>
+
+<section class="card">
+  <img class="gf-collage" src="assets/images/girlfriend-collage.jpeg"
+       alt="A pink, flower-covered collage of photos of my girlfriend">
+</section>
+
+<section class="card">
+  <h2>Places we've been</h2>
+  <!-- Pin position: left = (longitude + 10) / 3.6 %, top = (80 - latitude) / 1.38 %. For the Americas, add 360 to the longitude first. -->
+  <div class="gf-map" role="group" aria-label="World map of places we've been">
+    <div class="gf-sea"></div>
+    <div class="gf-land"></div>
+    <div class="gf-spot" style="left:75.76%; top:35.16%">
+      <button class="gf-pin" type="button">Texas</button>
+      <div class="gf-pop">
+        <figure><img src="assets/images/places/dallas.jpeg" alt="Us in Dallas" loading="lazy"><figcaption>Dallas</figcaption></figure>
+      </div>
+    </div>
+    <div class="gf-spot" style="left:36.55%; top:39.87%">
+      <button class="gf-pin" type="button">Taiwan</button>
+      <div class="gf-pop">
+        <figure><img src="assets/images/places/taipei.jpeg" alt="Us in Taipei" loading="lazy"><figcaption>Taipei</figcaption></figure>
+      </div>
+    </div>
+    <div class="gf-spot" style="left:30.47%; top:50.1%">
+      <button class="gf-pin left" type="button">Thailand</button>
+      <div class="gf-pop">
+        <figure><img src="assets/images/places/bangkok.jpeg" alt="Us in Bangkok" loading="lazy"><figcaption>Bangkok</figcaption></figure>
+        <figure><img src="assets/images/places/krabi.jpeg" alt="Us in Krabi" loading="lazy"><figcaption>Krabi</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <p class="gf-places">Dallas · Austin · Taipei · Bangkok · Krabi</p>
+  <p class="gf-places gf-hint">Hover over or tap a pin for pictures</p>
+</section>
+
+<script>
+  // Years and days since Nov 9, 2025, by the visitor's calendar
+  (() => {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let years = today.getFullYear() - 2025;
+    let last = new Date(2025 + years, 10, 9); // 10 = November (months count from 0)
+    if (last > today) { years--; last = new Date(2025 + years, 10, 9); }
+    const days = Math.round((today - last) / 86400000);
+    const part = (n, word) => `<strong>${n}</strong> ${word}${n === 1 ? '' : 's'}`;
+    const text = years > 0 ? `${part(years, 'year')}, ${part(days, 'day')}` : part(days, 'day');
+    document.getElementById('gfCounter').innerHTML = `${text} together`;
+  })();
+</script>
+<script>
+  // Tap a pin to open its photos; tap anywhere else to close
+  document.addEventListener('click', e => {
+    const spot = e.target.closest('.gf-pin')?.parentElement;
+    document.querySelectorAll('.gf-spot.open').forEach(s => s !== spot && s.classList.remove('open'));
+    if (spot) spot.classList.toggle('open');
+  });
+</script>

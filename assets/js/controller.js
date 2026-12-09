@@ -1,4 +1,4 @@
-// Home page: playable keys and the "Surprise me" pad
+// Home page: playable keys
 (() => {
   const bed = document.getElementById('keybed');
   const screen = document.getElementById('screen');
@@ -52,10 +52,4 @@
     if (i >= 0 && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) play(12 + i);
   });
 
-  const surprise = document.getElementById('surprise');
-  const pages = [...document.querySelectorAll('.pad:not(#surprise)')].map(a => a.href);
-  surprise.addEventListener('click', e => {
-    e.preventDefault();
-    location.href = pages[Math.floor(Math.random() * pages.length)];
-  });
 })();
